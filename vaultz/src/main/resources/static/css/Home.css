@@ -1,0 +1,287 @@
+@charset "ISO-8859-1";
+
+/* Root */
+:root {
+  --bg: #000000;
+  --text: #ffffff;
+  --muted: #b3b3b3;
+  --card: #0a0a0a;
+  --accent: #ffffff;
+  --border: #2a2a2a;
+  --hover: #1a1a1a;
+  --focus: #ffffff33;
+}
+
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Body */
+body.dark {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, Arial, sans-serif;
+}
+
+/* Navbar */
+.navbar {
+  padding: 16px 32px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #000;
+}
+
+.nav-left {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.brand {
+  font-size: 26px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nav-item {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nav-item:hover {
+  color: var(--text);
+}
+
+/* Main */
+.container {
+  flex: 1;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 18px;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+/* Search */
+.search-bar {
+  margin-bottom: 16px;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #000;
+  color: var(--text);
+  outline: none;
+}
+
+.search-bar input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--focus);
+}
+
+/* Buttons */
+.btn {
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.btn-primary {
+  background: #fff;
+  color: #000;
+}
+
+.btn-primary:hover {
+  background: #e6e6e6;
+}
+
+/* Icon buttons for actions */
+.btn-icon {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.btn-icon i {
+  font-size: 14px;
+}
+
+.btn-icon:hover {
+  background: var(--hover);
+}
+
+/* Card */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+/* Windows Row */
+.windows-row {
+  display: grid;
+  grid-template-columns: 50px 1fr 120px auto;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #050505;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.windows-row:hover {
+  background: var(--hover);
+  border-color: #3a3a3a;
+}
+
+/* Icon */
+.file-icon {
+  width: 36px;
+  height: 36px;
+  background: #fff;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: bold;
+  color: #000;
+}
+
+/* Text */
+.file-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.file-size {
+  color: var(--muted);
+}
+
+/* Actions */
+.controls.horizontal {
+  display: flex;
+  gap: 6px;
+}
+
+/* Footer */
+.footer {
+  padding: 20px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  background: #000;
+}
+
+/* ================= WELCOME MODAL ================= */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-box {
+  background: #000;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 40px;
+  width: 60%;
+  max-width: 900px;
+  min-height: 60%;
+  text-align: left;
+  animation: modalFadeIn 0.3s ease;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-box h2 {
+  margin-bottom: 18px;
+  font-size: 28px;
+}
+
+.modal-text {
+  color: var(--muted);
+  margin-bottom: 16px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.modal-list {
+  list-style: disc;
+  margin: 16px 0 24px 24px;
+}
+
+.modal-list li {
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+.modal-actions {
+  text-align: right;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .windows-row {
+    grid-template-columns: 36px 1fr;
+    gap: 8px;
+  }
+
+  .controls.horizontal {
+    grid-column: span 2;
+  }
+
+  .modal-box {
+    width: 90%;
+    min-height: auto;
+  }
+}

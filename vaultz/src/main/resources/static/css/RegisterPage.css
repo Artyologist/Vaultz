@@ -1,0 +1,160 @@
+@charset "ISO-8859-1";
+
+/* Root Variables (Home.css color scheme) */
+:root {
+  --bg: #000000;
+  --text: #ffffff;
+  --muted: #b3b3b3;
+  --card: #0a0a0a;
+  --accent: #ffffff;
+  --border: #2a2a2a;
+}
+
+/* Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Body */
+body.dark {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, Arial, sans-serif;
+}
+
+/* NAVBAR */
+.navbar {
+    height: 15vh;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 0 32px;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    font-size: 26px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Register Wrapper */
+.register-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.register-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 32px 28px;
+    width: 100%;
+    max-width: 680px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+.register-title {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    text-align: center;
+    color: var(--text);
+}
+
+/* Inputs */
+.input-text {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    width: 100%;
+    background: #000;
+    color: var(--text);
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+/* Buttons */
+.btn {
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background: #fff;
+    color: #000;
+    width: 100%;
+    margin-top: 8px;
+}
+
+.btn-login {
+    background: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 8px;
+    margin-left: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Login Section */
+.login-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* Error & Success Messages */
+.error-msg {
+    color: #f87171;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.success-msg {
+    color: #4ade80;
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* Footer */
+.footer {
+    height: 12.5vh;
+    border-top: 1px solid var(--border);
+    background: var(--card);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--text);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .navbar,
+    .footer {
+        height: auto;
+        padding: 20px;
+        flex-direction: column;
+        gap: 10px;
+    }
+}

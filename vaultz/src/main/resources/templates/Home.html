@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8" />
+<title>Vaultz - Home</title>
+
+<!-- CSS -->
+<link rel="stylesheet" th:href="@{/css/Home.css}" />
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+      integrity="sha512-pV3m0yT6k1e8x0r5yzj3+l2XG0pXK0v+O0XcHqgCw5X8dY8hHf+X+UvKd4sZg0c7r2m6GwO+b2v6fX1U6td8Bw=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body class="dark">
+
+	<!-- NAVBAR -->
+	<nav class="navbar">
+		<div class="nav-left">
+			<div class="brand" th:onclick="|window.location='@{/}'|">Vaultz</div>
+			<a class="nav-item" th:href="@{/}">Home</a> 
+			<a class="nav-item" th:href="@{/files}">File</a>
+		</div>
+
+		<div class="nav-right">
+			<a th:href="@{/login}" class="btn btn-primary"> Login </a>
+		</div>
+	</nav>
+
+	<!-- MAIN CONTENT -->
+	<main class="container">
+	<div class="header-row">
+		<div>
+			<h2>My Files</h2>
+			<div th:if="${successMsg}" class="alert-success">
+				<span th:text="${successMsg}"></span>
+			</div>
+		</div>
+
+		<a th:href="@{/files/add}" class="btn btn-primary"> Add File </a>
+	</div>
+
+	<!-- SEARCH BAR -->
+	<div class="search-bar">
+		<input type="text" id="searchInput" placeholder="Search files..." />
+	</div>
+
+	<div class="card">
+		<div class="grid windows-grid">
+
+			<div th:each="file : ${files}"
+			     class="file-card windows-row"
+			     th:data-name="${file.name}">
+
+				<!-- ICON -->
+				<div class="file-icon">
+					<span th:text="${file.extension}">FILE</span>
+				</div>
+
+				<!-- NAME -->
+				<div class="file-name">
+					<strong th:text="${file.name}">File Name</strong>
+				</div>
+
+				<!-- SIZE -->
+				<div class="file-size">
+					<span class="small" th:text="${file.sizeReadable}">Size</span>
+				</div>
+
+				<!-- ACTIONS -->
+				<div class="controls horizontal">
+
+					<a th:href="@{/files/download/{id}(id=${file.id})}"
+					   class="btn btn-icon">
+					   <i class="fa-solid fa-download"></i> Download
+					</a>
+
+					<a href="#"
+					   class="btn btn-icon rename-link"
+					   th:data-id="${file.id}"
+					   th:data-name="${file.name}">
+					   <i class="fa-solid fa-pen"></i> Rename
+					</a>
+
+					<a th:href="@{/files/delete/{id}(id=${file.id})}"
+					   class="btn btn-icon"
+					   onclick="return confirm('Delete this file?')">
+					   <i class="fa-solid fa-trash"></i> Delete
+					</a>
+
+				</div>
+			</div>
+
+			<div th:if="${files == null || #lists.isEmpty(files)}" class="small">
+				No files uploaded.
+			</div>
+
+		</div>
+	</div>
+
+	<!-- ================= WELCOME MODAL ================= -->
+
+	<div id="welcomeModal" class="modal-overlay">
+		<div class="modal-box">
+			<h2>Welcome to Vaultz</h2>
+
+			<p class="modal-text">
+				Vaultz is a secure centralized file repository designed to help you
+				store, manage, and access your files efficiently from one place.
+			</p>
+
+			<ul class="modal-list">
+				<li>Upload and store files securely</li>
+				<li>Rename files with ease</li>
+				<li>Download files anytime</li>
+				<li>Remove files you no longer need</li>
+				<li>Search and locate files instantly</li>
+			</ul>
+
+			<p class="modal-text">
+				Use the <strong>Add File</strong> option to begin uploading your files.
+			</p>
+
+			<div class="modal-actions">
+				<button id="closeWelcome" class="btn btn-primary">
+					Get Started
+				</button>
+			</div>
+		</div>
+	</div>
+
+	</main>
+
+	<!-- FOOTER -->
+	<footer class="footer">
+		<div>
+			<strong>Vaultz</strong><br> Secure Centralized File Repository
+		</div>
+		<div class="small">© 2025 Vaultz | Spring Boot & Thymeleaf</div>
+	</footer>
+
+	<script>
+	function renameFile(fileId, currentName) {
+		const newName = prompt("Enter new file name:", currentName);
+
+		if (newName === null || newName.trim() === "") {
+			alert("File name cannot be empty");
+			return;
+		}
+
+		const form = document.createElement("form");
+		form.method = "POST";
+		form.action = "/files/rename/" + fileId;
+
+		const input = document.createElement("input");
+		input.type = "hidden";
+		input.name = "newName";
+		input.value = newName;
+
+		form.appendChild(input);
+		document.body.appendChild(form);
+		form.submit();
+	}
+
+	document.addEventListener("DOMContentLoaded", function () {
+
+		// Rename
+		document.querySelectorAll(".rename-link").forEach(function (link) {
+			link.addEventListener("click", function (e) {
+				e.preventDefault();
+				renameFile(
+					this.getAttribute("data-id"),
+					this.getAttribute("data-name")
+				);
+			});
+		});
+
+		// Search
+		document.getElementById("searchInput").addEventListener("keyup", function () {
+			const value = this.value.toLowerCase();
+			document.querySelectorAll(".windows-row").forEach(row => {
+				row.style.display = row.dataset.name.toLowerCase().includes(value)
+					? "grid"
+					: "none";
+			});
+		});
+
+		// ===== FIRST TIME WELCOME MODAL =====
+		const modal = document.getElementById("welcomeModal");
+		const closeBtn = document.getElementById("closeWelcome");
+
+		// FORCE SHOW MODAL EVERY APPLICATION RUN
+		modal.style.display = "flex";
+		localStorage.removeItem("vaultz_welcome_shown");
+		localStorage.setItem("vaultz_welcome_shown", "false");
+
+		closeBtn.addEventListener("click", function () {
+			modal.style.display = "none";
+			localStorage.removeItem("vaultz_welcome_shown");
+		});
+	});
+	</script>
+
+</body>
+</html>

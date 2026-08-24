@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <title>Vaultz - Register</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" th:href="@{/css/RegisterPage.css}"/>
+</head>
+
+<body class="dark">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-left">
+        <div class="brand" th:onclick="|window.location='@{/}'|">
+            Vaultz
+        </div>
+    </div>
+</nav>
+
+<!-- REGISTER CONTAINER -->
+<div class="register-wrapper">
+    <div class="register-card">
+
+        <h2 class="register-title">Create Account</h2>
+
+        <!-- REGISTER FORM -->
+        <form th:action="@{/register}" method="post">
+
+            <label class="small">Username</label>
+            <input
+                type="text"
+                name="username"
+                class="input-text"
+                placeholder="Enter your username"
+                required
+            />
+
+            <label class="small">Email</label>
+            <input
+                type="email"
+                name="email"
+                class="input-text"
+                placeholder="Enter your email"
+                required
+            />
+
+            <label class="small">Password</label>
+            <input
+                type="password"
+                name="password"
+                class="input-text"
+                placeholder="Enter your password"
+                required
+            />
+
+            <label class="small">Confirm Password</label>
+            <input
+                type="password"
+                name="confirmPassword"
+                class="input-text"
+                placeholder="Confirm your password"
+                required
+            />
+
+            <button type="submit" class="btn btn-primary register-btn">Sign Up</button>
+
+        </form>
+
+        <div class="login-section">
+            <span>Already have an account?</span>
+            <a th:href="@{/login}" class="btn btn-login">Login</a>
+        </div>
+
+        <!-- ERROR & SUCCESS MESSAGES -->
+        <div th:if="${param.error}" class="small error-msg">
+            Something went wrong. Please check your input.
+        </div>
+
+        <div th:if="${param.success}" class="small success-msg">
+            Registration successful! You can now login.
+        </div>
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div>
+        <strong>Vaultz</strong><br>Secure Centralized File Repository
+    </div>
+    <div class="small">© 2025 Vaultz | Spring Boot & Thymeleaf</div>
+</footer>
+
+</body>
+</html>
